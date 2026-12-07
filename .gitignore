@@ -1,4 +1,6 @@
 .env
+.gh-config/
+.gh-cache/
 reports/
 __pycache__/
 *.pyc
