@@ -2,6 +2,10 @@
 
 > 本文用 16 篇虚构文档和 20 道问题，搭建第一版本地 RAG 测试工具。目标不是追求高难度排名，而是跑通“检索、生成、引用、拒答、评分和报告”的完整链路。
 
+项目地址：
+
+https://github.com/Aquarius-0455/rag-llm-benchmark
+
 ## 为什么先做本地 BM25
 
 RAG 不是单一模型，而是一条应用链路：
@@ -182,6 +186,13 @@ RAG 不能只看最终答案，还需要分开评分。
 ## 运行方式
 
 需要 Python 3.10+，不使用第三方 Python 包。
+
+克隆项目：
+
+```powershell
+git clone https://github.com/Aquarius-0455/rag-llm-benchmark.git
+cd rag-llm-benchmark
+```
 
 复制配置：
 

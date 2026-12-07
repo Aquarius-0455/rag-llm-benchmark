@@ -2,6 +2,8 @@
 
 本地知识库、BM25 检索和 GLM/MiniMax 生成的第一版 RAG 测试工具。
 
+GitHub 仓库：<https://github.com/Aquarius-0455/rag-llm-benchmark>
+
 完整教程见 [RAG Benchmark 博客稿](docs/rag-benchmark-blog.md)。
 
 ## 第一版范围
