@@ -8,7 +8,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
 EXAMPLE_FILE = ROOT / ".env.example"
-SKIP_DIRS = {".git", "reports", "__pycache__"}
+SKIP_DIRS = {
+    ".git",
+    ".uv-cache",
+    ".uv-python",
+    ".venv-ragas",
+    ".venv-ragas312",
+    ".venv-uv",
+    "reports",
+    "__pycache__",
+}
 TEXT_SUFFIXES = {
     ".json",
     ".jsonl",

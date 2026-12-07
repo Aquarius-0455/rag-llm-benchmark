@@ -8,6 +8,8 @@ GitHub 仓库：<https://github.com/Aquarius-0455/rag-llm-benchmark>
 
 Hybrid Search 第二版见 [BM25 + pgvector 博客稿](docs/rag-hybrid-blog.md)。
 
+RAGAS 语义评测第三版见 [RAGAS 博客稿](docs/ragas-blog.md)。
+
 ## 第一版范围
 
 - 16 篇虚构产品文档；
@@ -71,6 +73,15 @@ python scripts\hybrid_benchmark.py
 ```
 
 第二版使用 GLM `embedding-3` 生成 1024 维向量，写入 PostgreSQL + pgvector，并将 BM25 Top-20 与向量 Top-20 通过 RRF 融合。
+
+第三版 RAGAS：
+
+```powershell
+python -m venv .venv-ragas
+.\.venv-ragas\Scripts\Activate.ps1
+pip install -r requirements-ragas.txt
+.\.venv-ragas\Scripts\python.exe scripts\ragas_eval.py
+```
 
 ## 指标
 

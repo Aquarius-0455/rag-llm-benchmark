@@ -1,5 +1,10 @@
 .env
 .env.pg
+.venv-ragas/
+.venv-uv/
+.venv-ragas312/
+.uv-cache/
+.uv-python/
 .gh-config/
 .gh-cache/
 reports/

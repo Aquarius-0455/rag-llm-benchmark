@@ -1,21 +1,21 @@
-{"id":"rag-h001","question":"员工登录口令最短长度是多少，之前用过的多少个口令不能再次使用？","answerable":true,"relevant_doc_ids":["doc-001"],"required_facts":[["12"],["5"]]}
-{"id":"rag-h002","question":"手机丢失后，除了验证码，还能使用哪些二次验证手段？","answerable":true,"relevant_doc_ids":["doc-002"],"required_facts":[["认证器","authenticator"],["FIDO2"],["备用码"]]}
-{"id":"rag-h003","question":"公司想用企业身份提供方统一开通和停用员工账号，系统支持哪些身份协议和自动同步能力？","answerable":true,"relevant_doc_ids":["doc-003"],"required_facts":[["SAML 2.0","SAML2"],["OpenID Connect","OIDC"],["SCIM 2.0","SCIM"]]}
-{"id":"rag-h004","question":"把文件分享给外部合作方后，网址最长多久失效，发现风险后能否提前关闭？","answerable":true,"relevant_doc_ids":["doc-004"],"required_facts":[["30 天","30天"],["撤销","可以"]]}
-{"id":"rag-h005","question":"准备上传一段演示视频，文件很大时应采用什么上传方式，单文件上限是多少？","answerable":true,"relevant_doc_ids":["doc-005"],"required_facts":[["分片"],["2 GB","2GB"],["500 MB","500MB"]]}
-{"id":"rag-h006","question":"最低档套餐的容量是多少？容量用完后继续上传会发生什么？","answerable":true,"relevant_doc_ids":["doc-006"],"required_facts":[["100 GB","100GB"],["quota_exceeded"]]}
-{"id":"rag-h007","question":"程序调用过于频繁被平台拦截时，每分钟默认额度是多少，返回什么状态码？","answerable":true,"relevant_doc_ids":["doc-007"],"required_facts":[["600"],["429"]]}
-{"id":"rag-h008","question":"接收事件回调时怎样确认消息没有被第三方伪造或重放？","answerable":true,"relevant_doc_ids":["doc-008"],"required_facts":[["HMAC-SHA256"],["5 分钟","5分钟"]]}
-{"id":"rag-h009","question":"每天凌晨两点自动执行的任务是什么，相关数据会保留多久？","answerable":true,"relevant_doc_ids":["doc-009"],"required_facts":[["备份"],["30 天","30天"]]}
-{"id":"rag-h010","question":"要把工作区数据取走用于分析，可以选哪些文件格式，生成的下载地址能使用多久？","answerable":true,"relevant_doc_ids":["doc-010"],"required_facts":[["CSV"],["JSON"],["24 小时","24小时"]]}
-{"id":"rag-h011","question":"普通客户能查询多久以前的登录和操作记录？","answerable":true,"relevant_doc_ids":["doc-011"],"required_facts":[["180 天","180天"]]}
-{"id":"rag-h012","question":"欧洲团队希望数据留在欧洲，应该选择哪个区域，建好工作区后能直接搬到别处吗？","answerable":true,"relevant_doc_ids":["doc-012"],"required_facts":[["法兰克福"],["不能直接"]]}
-{"id":"rag-h013","question":"怎样搜索一个连续不变的词组，同时排除带 draft 的内容，可以用正则吗？","answerable":true,"relevant_doc_ids":["doc-013"],"required_facts":[["双引号","引号"],["减号","-draft","负号"],["不支持正则","不支持"]]}
-{"id":"rag-h014","question":"员工出差在飞机上没有网络时，哪些客户还能查看最近资料，缓存最多保留几天？","answerable":true,"relevant_doc_ids":["doc-014"],"required_facts":[["Pro"],["Enterprise"],["7 天","7天"]]}
-{"id":"rag-h015","question":"生产环境发生最严重级别的故障时，服务可用性承诺和首次响应时间是多少？","answerable":true,"relevant_doc_ids":["doc-015"],"required_facts":[["99.9%"],["30 分钟","30分钟"]]}
-{"id":"rag-h016","question":"管理员通常要提前多久接到计划维护通知，紧急安全维护有什么例外？","answerable":true,"relevant_doc_ids":["doc-016"],"required_facts":[["7 天","7天"],["24 小时","24小时"]]}
-{"id":"rag-h017","question":"Pro 客户既关心离线资料能保存多久，也关心套餐容量，这两项分别是多少？","answerable":true,"relevant_doc_ids":["doc-014","doc-006"],"required_facts":[["7 天","7天"],["1 TB","1TB"]]}
-{"id":"rag-h018","question":"管理员要了解普通版操作记录的保留期和标准备份的保留期，分别是多少？","answerable":true,"relevant_doc_ids":["doc-011","doc-009"],"required_facts":[["180 天","180天"],["30 天","30天"]]}
+{"id":"rag-h001","question":"员工登录口令最短长度是多少，之前用过的多少个口令不能再次使用？","answerable":true,"relevant_doc_ids":["doc-001"],"required_facts":[["12"],["5"]],"reference":"密码至少 12 个字符，最近 5 个历史密码不能重复使用。"}
+{"id":"rag-h002","question":"手机丢失后，除了验证码，还能使用哪些二次验证手段？","answerable":true,"relevant_doc_ids":["doc-002"],"required_facts":[["认证器","authenticator"],["FIDO2"],["备用码"]],"reference":"多因素认证支持认证器应用、FIDO2 安全密钥和一次性备用码。"}
+{"id":"rag-h003","question":"公司想用企业身份提供方统一开通和停用员工账号，系统支持哪些身份协议和自动同步能力？","answerable":true,"relevant_doc_ids":["doc-003"],"required_facts":[["SAML 2.0","SAML2"],["OpenID Connect","OIDC"],["SCIM 2.0","SCIM"]],"reference":"单点登录支持 SAML 2.0 和 OpenID Connect，企业版支持 SCIM 2.0 自动同步用户和用户组。"}
+{"id":"rag-h004","question":"把文件分享给外部合作方后，网址最长多久失效，发现风险后能否提前关闭？","answerable":true,"relevant_doc_ids":["doc-004"],"required_facts":[["30 天","30天"],["撤销","可以"]],"reference":"外部共享链接最长有效期为 30 天，创建者或管理员可以提前撤销。"}
+{"id":"rag-h005","question":"准备上传一段演示视频，文件很大时应采用什么上传方式，单文件上限是多少？","answerable":true,"relevant_doc_ids":["doc-005"],"required_facts":[["分片"],["2 GB","2GB"],["500 MB","500MB"]],"reference":"单个文件最大 2 GB，超过 500 MB 的文件必须使用分片上传。"}
+{"id":"rag-h006","question":"最低档套餐的容量是多少？容量用完后继续上传会发生什么？","answerable":true,"relevant_doc_ids":["doc-006"],"required_facts":[["100 GB","100GB"],["quota_exceeded"]],"reference":"Starter 套餐包含 100 GB 存储空间，达到上限后上传返回 quota_exceeded。"}
+{"id":"rag-h007","question":"程序调用过于频繁被平台拦截时，每分钟默认额度是多少，返回什么状态码？","answerable":true,"relevant_doc_ids":["doc-007"],"required_facts":[["600"],["429"]],"reference":"每个 API Token 默认每分钟最多 600 次请求，超限返回 HTTP 429。"}
+{"id":"rag-h008","question":"接收事件回调时怎样确认消息没有被第三方伪造或重放？","answerable":true,"relevant_doc_ids":["doc-008"],"required_facts":[["HMAC-SHA256"],["5 分钟","5分钟"]],"reference":"使用 HMAC-SHA256 验证时间戳和原始请求体，并拒绝时间戳偏差超过 5 分钟的请求。"}
+{"id":"rag-h009","question":"每天凌晨两点自动执行的任务是什么，相关数据会保留多久？","answerable":true,"relevant_doc_ids":["doc-009"],"required_facts":[["备份"],["30 天","30天"]],"reference":"标准备份每天 UTC 02:00 执行，保留 30 天。"}
+{"id":"rag-h010","question":"要把工作区数据取走用于分析，可以选哪些文件格式，生成的下载地址能使用多久？","answerable":true,"relevant_doc_ids":["doc-010"],"required_facts":[["CSV"],["JSON"],["24 小时","24小时"]],"reference":"数据可以导出为 CSV 和 JSON，下载链接在 24 小时内有效。"}
+{"id":"rag-h011","question":"普通客户能查询多久以前的登录和操作记录？","answerable":true,"relevant_doc_ids":["doc-011"],"required_facts":[["180 天","180天"]],"reference":"标准版审计日志保留 180 天。"}
+{"id":"rag-h012","question":"欧洲团队希望数据留在欧洲，应该选择哪个区域，建好工作区后能直接搬到别处吗？","answerable":true,"relevant_doc_ids":["doc-012"],"required_facts":[["法兰克福"],["不能直接"]],"reference":"可以选择法兰克福区域，创建后不能直接跨区域迁移，需要联系企业支持。"}
+{"id":"rag-h013","question":"怎样搜索一个连续不变的词组，同时排除带 draft 的内容，可以用正则吗？","answerable":true,"relevant_doc_ids":["doc-013"],"required_facts":[["双引号","引号"],["减号","-draft","负号"],["不支持正则","不支持"]],"reference":"使用双引号匹配完整短语，使用减号排除关键词，例如 invoice -draft；搜索不支持正则表达式。"}
+{"id":"rag-h014","question":"员工出差在飞机上没有网络时，哪些客户还能查看最近资料，缓存最多保留几天？","answerable":true,"relevant_doc_ids":["doc-014"],"required_facts":[["Pro"],["Enterprise"],["7 天","7天"]],"reference":"Pro 和 Enterprise 用户可以使用移动端离线访问，最近文档最多缓存 7 天。"}
+{"id":"rag-h015","question":"生产环境发生最严重级别的故障时，服务可用性承诺和首次响应时间是多少？","answerable":true,"relevant_doc_ids":["doc-015"],"required_facts":[["99.9%"],["30 分钟","30分钟"]],"reference":"生产服务月度可用性目标为 99.9%，P1 故障首次响应时间为 30 分钟。"}
+{"id":"rag-h016","question":"管理员通常要提前多久接到计划维护通知，紧急安全维护有什么例外？","answerable":true,"relevant_doc_ids":["doc-016"],"required_facts":[["7 天","7天"],["24 小时","24小时"]],"reference":"计划维护至少提前 7 天通知，紧急安全维护可能缩短到 24 小时。"}
+{"id":"rag-h017","question":"Pro 客户既关心离线资料能保存多久，也关心套餐容量，这两项分别是多少？","answerable":true,"relevant_doc_ids":["doc-014","doc-006"],"required_facts":[["7 天","7天"],["1 TB","1TB"]],"reference":"Pro 套餐包含 1 TB 存储，移动端离线文档最多缓存 7 天。"}
+{"id":"rag-h018","question":"管理员要了解普通版操作记录的保留期和标准备份的保留期，分别是多少？","answerable":true,"relevant_doc_ids":["doc-011","doc-009"],"required_facts":[["180 天","180天"],["30 天","30天"]],"reference":"标准版审计日志保留 180 天，标准备份保留 30 天。"}
 {"id":"rag-h019","question":"用户长期出差期间，账户会因为地理位置变化自动冻结吗？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
 {"id":"rag-h020","question":"Webhook 签名密钥支持每天自动轮换吗，最短轮换周期是多少？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
 {"id":"rag-h021","question":"API Token 可以设置海外 IP 白名单吗？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
