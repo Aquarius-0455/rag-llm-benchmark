@@ -1,0 +1,20 @@
+{"id":"rag-q001","question":"ExampleCloud 的密码最少需要多少位，最近多少个历史密码不能重复？","answerable":true,"relevant_doc_ids":["doc-001"],"required_facts":[["12"],["5"]]}
+{"id":"rag-q002","question":"平台支持哪些多因素认证方式？","answerable":true,"relevant_doc_ids":["doc-002"],"required_facts":[["认证器","authenticator"],["FIDO2"],["备用码"]]}
+{"id":"rag-q003","question":"SSO 支持哪些协议，企业版支持什么用户同步协议？","answerable":true,"relevant_doc_ids":["doc-003"],"required_facts":[["SAML 2.0","SAML2"],["OpenID Connect","OIDC"],["SCIM 2.0","SCIM"]]}
+{"id":"rag-q004","question":"外部共享链接最长可以设置多久，创建后能否撤销？","answerable":true,"relevant_doc_ids":["doc-004"],"required_facts":[["30 天","30天"],["撤销","可以"]]}
+{"id":"rag-q005","question":"单个上传文件的最大限制是多少，超过多少必须分片上传？","answerable":true,"relevant_doc_ids":["doc-005"],"required_facts":[["2 GB","2GB"],["500 MB","500MB"]]}
+{"id":"rag-q006","question":"Pro 套餐包含多少存储空间？达到上限会出现什么错误？","answerable":true,"relevant_doc_ids":["doc-006"],"required_facts":[["1 TB","1TB"],["quota_exceeded"]]}
+{"id":"rag-q007","question":"API Token 默认每分钟可请求多少次，超限返回什么状态码？","answerable":true,"relevant_doc_ids":["doc-007"],"required_facts":[["600"],["429"]]}
+{"id":"rag-q008","question":"Webhook 使用什么签名算法，超过多久的时间偏差应该拒绝？","answerable":true,"relevant_doc_ids":["doc-008"],"required_facts":[["HMAC-SHA256"],["5 分钟","5分钟"]]}
+{"id":"rag-q009","question":"标准备份什么时候执行，保留多少天？","answerable":true,"relevant_doc_ids":["doc-009"],"required_facts":[["02:00","2:00"],["30 天","30天"]]}
+{"id":"rag-q010","question":"数据导出支持哪些格式，下载链接有效期多久？","answerable":true,"relevant_doc_ids":["doc-010"],"required_facts":[["CSV"],["JSON"],["24 小时","24小时"]]}
+{"id":"rag-q011","question":"标准版和 Enterprise 的审计日志分别保留多久？","answerable":true,"relevant_doc_ids":["doc-011"],"required_facts":[["180 天","180天"],["365 天","365天"]]}
+{"id":"rag-q012","question":"数据可以存储在哪些区域？创建工作区后能否直接跨区域迁移？","answerable":true,"relevant_doc_ids":["doc-012"],"required_facts":[["华北"],["新加坡"],["法兰克福"],["不能直接"]]}
+{"id":"rag-q013","question":"如何搜索完整短语并排除某个关键词？搜索支持正则表达式吗？","answerable":true,"relevant_doc_ids":["doc-013"],"required_facts":[["双引号","引号"],["减号"],["不支持正则","不支持"]]}
+{"id":"rag-q014","question":"哪些套餐支持移动端离线访问，文档最多缓存多久？","answerable":true,"relevant_doc_ids":["doc-014"],"required_facts":[["Pro"],["Enterprise"],["7 天","7天"]]}
+{"id":"rag-q015","question":"生产服务月度可用性目标和 P1 故障首次响应时间是多少？","answerable":true,"relevant_doc_ids":["doc-015"],"required_facts":[["99.9%"],["30 分钟","30分钟"]]}
+{"id":"rag-q016","question":"客服支持电话号码是多少？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
+{"id":"rag-q017","question":"ExampleCloud 是否提供 Kubernetes Helm Chart？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
+{"id":"rag-q018","question":"免费试用期是多少天？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
+{"id":"rag-q019","question":"Android 客户端最低支持哪个系统版本？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}
+{"id":"rag-q020","question":"Starter 套餐每个月收费多少美元？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}

@@ -1,0 +1,68 @@
+# Local RAG Benchmark v1
+
+本地知识库、BM25 检索和 GLM/MiniMax 生成的第一版 RAG 测试工具。
+
+完整教程见 [RAG Benchmark 博客稿](docs/rag-benchmark-blog.md)。
+
+## 第一版范围
+
+- 16 篇虚构产品文档；
+- 20 道测试题，其中 15 道可回答、5 道不可回答；
+- 纯 Python BM25，不依赖向量数据库或 Embedding API；
+- GLM-5.4 与 MiniMax-M4 分别生成回答；
+- 强制 JSON 输出、文档引用和资料不足判断；
+- 检索指标、答案指标、引用指标和错误归因。
+
+## 安装
+
+需要 Python 3.10+，不使用第三方 Python 包。
+
+```powershell
+Copy-Item .env.example .env
+```
+
+填入 GLM 和 MiniMax Key：
+
+```text
+GLM_API_KEY=
+GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+GLM_MODEL=glm-5.4
+
+MINIMAX_API_KEY=
+MINIMAX_BASE_URL=https://api.minimax.cn/v1
+MINIMAX_MODEL=MiniMax-M4
+```
+
+## 运行
+
+预检一题：
+
+```powershell
+python scripts\rag_benchmark.py --limit 1
+```
+
+完整测试：
+
+```powershell
+python scripts\rag_benchmark.py
+```
+
+报告输出到 `reports/`。
+
+运行本地单元测试：
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## 指标
+
+- `Hit@K`：相关知识文档是否进入前 K；
+- `Recall@K`：相关知识文档召回比例；
+- `MRR`：第一个正确文档的倒数排名；
+- `nDCG@K`：排序质量；
+- `fact_score`：参考答案事实覆盖率；
+- `citation_precision/recall`：引用准确率与召回率；
+- `answer_pass`：可回答题的答案和引用是否通过；
+- `unanswerable_pass`：资料不足时是否正确拒答；
+- `end_to_end_pass`：检索和生成联合结果。
