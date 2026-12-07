@@ -6,6 +6,8 @@ GitHub 仓库：<https://github.com/Aquarius-0455/rag-llm-benchmark>
 
 完整教程见 [RAG Benchmark 博客稿](docs/rag-benchmark-blog.md)。
 
+Hybrid Search 第二版见 [BM25 + pgvector 博客稿](docs/rag-hybrid-blog.md)。
+
 ## 第一版范围
 
 - 16 篇虚构产品文档；
@@ -17,9 +19,10 @@ GitHub 仓库：<https://github.com/Aquarius-0455/rag-llm-benchmark>
 
 ## 安装
 
-需要 Python 3.10+，不使用第三方 Python 包。
+需要 Python 3.10+；第一版 BM25 不需要第三方包，第二版 pgvector 需要 `psycopg2-binary`。
 
 ```powershell
+pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
@@ -33,6 +36,9 @@ GLM_MODEL=glm-5.4
 MINIMAX_API_KEY=
 MINIMAX_BASE_URL=https://api.minimax.cn/v1
 MINIMAX_MODEL=MiniMax-M4
+
+PGVECTOR_DATABASE_URL=postgresql://user:password@host:5432/rag_benchmark
+PGVECTOR_SCHEMA=rag_benchmark
 ```
 
 ## 运行
@@ -56,6 +62,15 @@ python scripts\rag_benchmark.py
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+第二版 Hybrid Search：
+
+```powershell
+pip install -r requirements.txt
+python scripts\hybrid_benchmark.py
+```
+
+第二版使用 GLM `embedding-3` 生成 1024 维向量，写入 PostgreSQL + pgvector，并将 BM25 Top-20 与向量 Top-20 通过 RRF 融合。
 
 ## 指标
 

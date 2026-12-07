@@ -10,7 +10,7 @@
 {"id":"rag-q010","question":"数据导出支持哪些格式，下载链接有效期多久？","answerable":true,"relevant_doc_ids":["doc-010"],"required_facts":[["CSV"],["JSON"],["24 小时","24小时"]]}
 {"id":"rag-q011","question":"标准版和 Enterprise 的审计日志分别保留多久？","answerable":true,"relevant_doc_ids":["doc-011"],"required_facts":[["180 天","180天"],["365 天","365天"]]}
 {"id":"rag-q012","question":"数据可以存储在哪些区域？创建工作区后能否直接跨区域迁移？","answerable":true,"relevant_doc_ids":["doc-012"],"required_facts":[["华北"],["新加坡"],["法兰克福"],["不能直接"]]}
-{"id":"rag-q013","question":"如何搜索完整短语并排除某个关键词？搜索支持正则表达式吗？","answerable":true,"relevant_doc_ids":["doc-013"],"required_facts":[["双引号","引号"],["减号"],["不支持正则","不支持"]]}
+{"id":"rag-q013","question":"如何搜索完整短语并排除某个关键词？搜索支持正则表达式吗？","answerable":true,"relevant_doc_ids":["doc-013"],"required_facts":[["双引号","引号"],["减号","-draft","负号"],["不支持正则","不支持"]]}
 {"id":"rag-q014","question":"哪些套餐支持移动端离线访问，文档最多缓存多久？","answerable":true,"relevant_doc_ids":["doc-014"],"required_facts":[["Pro"],["Enterprise"],["7 天","7天"]]}
 {"id":"rag-q015","question":"生产服务月度可用性目标和 P1 故障首次响应时间是多少？","answerable":true,"relevant_doc_ids":["doc-015"],"required_facts":[["99.9%"],["30 分钟","30分钟"]]}
 {"id":"rag-q016","question":"客服支持电话号码是多少？","answerable":false,"relevant_doc_ids":[],"required_facts":[]}

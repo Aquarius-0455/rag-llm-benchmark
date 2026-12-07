@@ -101,6 +101,10 @@ def main() -> None:
         ROOT / "datasets" / "questions.jsonl",
         {"id", "question", "answerable", "relevant_doc_ids"},
     )
+    check_jsonl(
+        ROOT / "datasets" / "questions_hard.jsonl",
+        {"id", "question", "answerable", "relevant_doc_ids"},
+    )
     print("Repository checks passed.")
 
 

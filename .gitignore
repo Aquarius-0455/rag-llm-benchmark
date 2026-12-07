@@ -1,4 +1,5 @@
 .env
+.env.pg
 .gh-config/
 .gh-cache/
 reports/
