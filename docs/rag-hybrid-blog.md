@@ -2,6 +2,10 @@
 
 > 第一版用纯 BM25 跑通了本地 RAG 流水线。第二版加入 GLM `embedding-3`、PostgreSQL `pgvector` 和 RRF 融合，在同一批困难问题上比较 BM25、向量检索和 Hybrid Search。
 
+项目地址：
+
+https://github.com/Aquarius-0455/rag-llm-benchmark
+
 ## 第二版为什么做 Hybrid Search
 
 BM25 擅长：
@@ -153,6 +157,13 @@ psycopg2-binary
 “口令”和文档里的“密码”不完全一致，用来观察向量检索是否比 BM25 更容易找到正确文档。
 
 ## 运行第二版
+
+克隆项目：
+
+```powershell
+git clone https://github.com/Aquarius-0455/rag-llm-benchmark.git
+cd rag-llm-benchmark
+```
 
 确认第一版配置和 pgvector 配置已经写入 `.env`：
 
