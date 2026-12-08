@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -31,6 +32,7 @@ from scripts.rag_benchmark import (
     score_result,
     summarize,
 )
+from scripts.reliability import summarize_repeated_tasks
 
 
 HARD_QUESTIONS_PATH = ROOT / "datasets" / "questions_hard.jsonl"
@@ -46,6 +48,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--candidate-k", type=int, default=20)
     parser.add_argument("--rrf-k", type=int, default=60)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--repeat-k", type=int, default=1)
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument("--output-dir", default="reports/hybrid-v2")
     return parser.parse_args()
@@ -223,20 +226,28 @@ def retrieval_summary(
 def write_report(
     retrieval_modes: dict[str, dict[str, Any]],
     generation_summaries: dict[str, dict[str, Any]],
+    repeat_task_rows: list[dict[str, Any]],
     output_dir: Path,
     top_k: int,
     candidate_k: int,
+    repeat_k: int,
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     def rate(value: float | None) -> str:
         return "N/A" if value is None else f"{value:.1%}"
 
+    title = (
+        "RAG Stability Benchmark v4"
+        if repeat_k > 1
+        else "RAG Hybrid Benchmark v2"
+    )
     lines = [
-        "# RAG Hybrid Benchmark v2",
+        f"# {title}",
         "",
         f"- Retrieval candidates: Top {candidate_k}",
         f"- Final generation context: Top {top_k}",
+        f"- Generation repeats per question: K={repeat_k}",
         "- Fusion: Reciprocal Rank Fusion (k=60)",
         f"- Embedding: GLM {EMBEDDING_MODEL} ({EMBEDDING_DIMENSIONS} dimensions)",
         "- Vector store: PostgreSQL + pgvector",
@@ -258,13 +269,16 @@ def write_report(
         "",
         "## Hybrid Generation",
         "",
-        "| Model | End-to-end | Answerable | Unanswerable | Fact | Citation P | Citation R | P95 |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Attempt Pass | Pass@K | Pass^K | Intermittent | Answerable | Unanswerable | Fact | Citation P | Citation R | P95 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
     for model, summary in generation_summaries.items():
         p95 = summary["p95_latency_ms"]
         lines.append(
             f"| {model} | {rate(summary['end_to_end_pass_rate'])} | "
+            f"{rate(summary['pass_at_k_rate'])} | "
+            f"{rate(summary['pass_pow_k_rate'])} | "
+            f"{summary['intermittent_failure_tasks']} | "
             f"{rate(summary['answer_pass_rate'])} | "
             f"{rate(summary['unanswerable_pass_rate'])} | "
             f"{rate(summary['average_fact_score'])} | "
@@ -283,6 +297,15 @@ def write_report(
         "- The test set is synthetic and still small; results are a pipeline baseline.",
         "",
     ])
+    if repeat_k > 1:
+        lines.extend([
+            "## Stability Metrics",
+            "",
+            f"- Pass@{repeat_k}: at least one success in {repeat_k} attempts.",
+            f"- Pass^{repeat_k}: all {repeat_k} attempts succeeded.",
+            "- Intermittent: passed at least once but did not pass every attempt.",
+            "",
+        ])
     (output_dir / "summary.md").write_text(
         "\n".join(lines),
         encoding="utf-8",
@@ -291,9 +314,22 @@ def write_report(
         json.dumps({
             "retrieval": retrieval_modes,
             "generation": generation_summaries,
+            "repeat_tasks": repeat_task_rows,
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    if repeat_task_rows:
+        with (output_dir / "repeat-tasks.csv").open(
+            "w",
+            encoding="utf-8-sig",
+            newline="",
+        ) as handle:
+            writer = csv.DictWriter(
+                handle,
+                fieldnames=list(repeat_task_rows[0]),
+            )
+            writer.writeheader()
+            writer.writerows(repeat_task_rows)
 
 
 def main() -> None:
@@ -384,12 +420,24 @@ def main() -> None:
     }
 
     generation_results = []
+    repeat_task_rows = []
     generation_summaries = {}
     for model in MODELS:
         if not os.environ.get(model["key_env"]):
             continue
 
-        def run_question(question: dict[str, Any]) -> dict[str, Any]:
+        generation_tasks = [
+            {
+                "question": question,
+                "repeat_index": repeat_index,
+            }
+            for repeat_index in range(max(1, args.repeat_k))
+            for question in questions
+        ]
+
+        def run_question(task: dict[str, Any]) -> dict[str, Any]:
+            question = task["question"]
+            repeat_index = task["repeat_index"]
             if model["request_delay_ms"] > 0:
                 time.sleep(model["request_delay_ms"] / 1000)
             retrieved = hybrid_retrieved[question["id"]]
@@ -400,6 +448,7 @@ def main() -> None:
                 "model": model["model"],
                 "question_id": question["id"],
                 "question": question["question"],
+                "repeat_index": repeat_index,
                 "answerable": question["answerable"],
                 "retrieved_doc_ids": [
                     document["id"] for document in retrieved
@@ -414,13 +463,24 @@ def main() -> None:
                 min(args.concurrency, model["max_concurrency"]),
             )
         ) as executor:
-            model_results = list(executor.map(run_question, questions))
+            model_results = list(executor.map(run_question, generation_tasks))
         generation_results.extend(model_results)
-        generation_summaries[model["label"]] = summarize(
+        answerable_attempts = len(answerable_ids) * max(1, args.repeat_k)
+        unanswerable_attempts = (
+            len(questions) - len(answerable_ids)
+        ) * max(1, args.repeat_k)
+        summary = summarize(
             model_results,
-            len(answerable_ids),
-            len(questions) - len(answerable_ids),
+            answerable_attempts,
+            unanswerable_attempts,
         )
+        reliability_metrics, task_rows = summarize_repeated_tasks(
+            model_results,
+            max(1, args.repeat_k),
+        )
+        summary.update(reliability_metrics[model["label"]])
+        generation_summaries[model["label"]] = summary
+        repeat_task_rows.extend(task_rows)
 
     output_dir = Path(args.output_dir)
     if not output_dir.is_absolute():
@@ -438,15 +498,18 @@ def main() -> None:
             "retrieval_summary": retrieval_results,
             "generation_results": generation_results,
             "generation_summary": generation_summaries,
+            "repeat_tasks": repeat_task_rows,
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     write_report(
         retrieval_results,
         generation_summaries,
+        repeat_task_rows,
         output_dir,
         args.top_k,
         args.candidate_k,
+        max(1, args.repeat_k),
     )
     print(json.dumps({
         "retrieval": retrieval_results,

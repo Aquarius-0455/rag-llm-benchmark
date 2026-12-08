@@ -10,6 +10,8 @@ Hybrid Search 第二版见 [BM25 + pgvector 博客稿](docs/rag-hybrid-blog.md)�
 
 RAGAS 语义评测第三版见 [RAGAS 博客稿](docs/ragas-blog.md)。
 
+Pass@K / Pass^K 稳定性评测第四版见 [稳定性博客稿](docs/pass-k-blog.md)。
+
 ## 第一版范围
 
 - 16 篇虚构产品文档；
@@ -82,6 +84,16 @@ python -m venv .venv-ragas
 pip install -r requirements-ragas.txt
 .\.venv-ragas\Scripts\python.exe scripts\ragas_eval.py
 ```
+
+第四版稳定性测试：
+
+```powershell
+python scripts\hybrid_benchmark.py `
+  --repeat-k 3 `
+  --output-dir reports\stability-v4
+```
+
+该模式固定一次 Hybrid 检索，对每道题重复生成 3 次，并输出 Pass@3、严格 Pass^3 和偶发失败题。
 
 ## 指标
 
