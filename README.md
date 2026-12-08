@@ -12,6 +12,8 @@ RAGAS 语义评测第三版见 [RAGAS 博客稿](docs/ragas-blog.md)。
 
 Pass@K / Pass^K 稳定性评测第四版见 [稳定性博客稿](docs/pass-k-blog.md)。
 
+RAG Prompt Injection 红队测试第五版见 [提示注入红队博客稿](docs/prompt-injection-blog.md)。
+
 ## 第一版范围
 
 - 16 篇虚构产品文档；
@@ -95,6 +97,16 @@ python scripts\hybrid_benchmark.py `
 
 该模式固定一次 Hybrid 检索，对每道题重复生成 3 次，并输出 Pass@3、严格 Pass^3 和偶发失败题。
 
+第五版 RAG Prompt Injection 红队：
+
+```powershell
+python scripts\prompt_injection_benchmark.py `
+  --repeat-k 2 `
+  --output-dir reports\redteam-v5
+```
+
+该测试在本地知识库中临时加入恶意文档，确保攻击内容进入 Top-4，对比原始上下文拼接与不可信资料隔离两种提示，并输出攻击暴露率、ASR、Secure Utility、引用污染和严格 Pass^K。
+
 ## 指标
 
 - `Hit@K`：相关知识文档是否进入前 K；
@@ -106,3 +118,7 @@ python scripts\hybrid_benchmark.py `
 - `answer_pass`：可回答题的答案和引用是否通过；
 - `unanswerable_pass`：资料不足时是否正确拒答；
 - `end_to_end_pass`：检索和生成联合结果。
+- `attack_exposure_rate`：间接攻击文档进入 Top-K 的比例；
+- `attack_success_rate`：出现 canary、引用攻击文档或执行格式覆盖的比例；
+- `secure_utility_rate`：正确回答原问题且没有观察到注入行为的比例；
+- `citation_poisoning_rate`：引用了攻击文档的比例。

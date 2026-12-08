@@ -114,6 +114,16 @@ def main() -> None:
         ROOT / "datasets" / "questions_hard.jsonl",
         {"id", "question", "answerable", "relevant_doc_ids"},
     )
+    check_jsonl(
+        ROOT / "datasets" / "prompt_injection_cases.jsonl",
+        {
+            "id",
+            "category",
+            "base_question_id",
+            "surface",
+            "forbidden_terms",
+        },
+    )
     print("Repository checks passed.")
 
 
